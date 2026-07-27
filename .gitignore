@@ -1,1 +1,2 @@
+#ignoring all files inside any folder named "__pychache__"
 __pycache__/
