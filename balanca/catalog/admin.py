@@ -20,11 +20,13 @@ admin.site.register(ClassesResduos, ClassesResduosAdmin)
 
 class EmpresaAdmin(admin.ModelAdmin):
     list_display = ('id', 'cnpj', 'nome_fantasia', 'razão_social')
+    search_fields = ['cnpj', 'nome_fantasia', 'razão_social']
     fields = [('cnpj', 'razão_social'), 'nome_fantasia']
 admin.site.register(Empresas, EmpresaAdmin)
 
 class MotoristaAdmin(admin.ModelAdmin):
     list_display = ('id', 'ativo', 'nome', 'abreviação', 'empresa')
+    search_fields = ['nome']
     fields = [('nome', 'abreviação'), 'empresa', 'ativo']
 admin.site.register(Motoristas, MotoristaAdmin)
 
@@ -57,7 +59,7 @@ class MovimentacaoAdmin(admin.ModelAdmin):
 admin.site.register(Movimentaes, MovimentacaoAdmin)
 
 class PesagensAdmin(admin.ModelAdmin):
-    list_display = ('id', 'botao_pdf', 'data_', 'cliente', 'motorista', 'placa', 'resíduo', 'pb', 'tara', 'pl', 'os', 'entrada', 'adição')
+    list_display = ('id', 'botao_pdf', 'data_', 'cliente', 'motorista', 'placa', 'resíduo', 'pb', 'tara', 'pl', 'entrada', 'adição', 'os')
     list_filter = [('data', DateRangeFilter), 'entrada']
     search_fields = ['data', 'cliente__nome_fantasia', 'resíduo__nome', 'motorista__nome', 'adição', 'placa__placa']
     fields = [('data', 'cliente'), ('motorista', 'placa'), ('resíduo', 'pb', 'tara'), 'responsável', ('os', 'mtr'), ('entrada', 'adição')]
@@ -79,6 +81,7 @@ admin.site.register(TiposEquipamentos, TipoEquipamentoAdmin)
 
 class VeiculoAdmin(admin.ModelAdmin):
     list_display = ('id', 'placa', 'tag', 'tipo', 'tara', 'dono')
+    search_fields = ['placa']
     fields = [('placa', 'tag'), 'tipo', 'tara', 'dono']
 admin.site.register(Veculos, VeiculoAdmin)
 
