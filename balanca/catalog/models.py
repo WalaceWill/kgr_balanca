@@ -180,35 +180,41 @@ class Pesagens(models.Model):
             c.drawString(30, altura - 160, 'Data')
             c.drawString(105, altura - 160, 'Ordem de Seviço')
             c.drawString(188, altura - 160, 'Cliente')
-            c.drawString(30, altura - 195, 'Motorista')
+            c.drawString(30, altura - 195, 'Motorista') 
             c.drawString(30, altura - 222, 'Placa do Veículo')
-            c.drawString(30, altura - 250, 'Adição')
+            c.drawString(30, altura - 250, 'Observação')
             c.drawString(515, altura - 195, 'Peso Bruto')
             c.drawString(515, altura - 222, 'Tara')
             c.drawString(515, altura - 250, 'Peso Líquido')
-            c.drawString(375, altura - 250, 'Resíduo')
+            c.drawString(375, altura - 250, 'Resíduo / Material')
             c.drawString(235, altura - 195, 'Responsável pela Pesagem')
             c.drawString(235, altura - 222, 'Tipo do Veículo')
             c.setFont("Helvetica", 10)
             c.drawString(35, altura - 173, f'{self.data.strftime('%d/%m/%Y')}')
-            c.drawString(110, altura - 173, f'#{self.os}')
+            c.drawString(110, altura - 173, f'#{self.os}'.replace("None",""))
             c.drawString(193, altura - 173, f'{self.cliente}')
+
             if self.motorista is not None:
                 c.drawString(35, altura - 208, f'{self.motorista.nome}')
+
             if self.placa is not None:
                 c.drawString(35, altura - 235, f'{self.placa.placa_formatada()}')
                 c.drawString(240, altura - 235, f'{self.placa.tipo}')
-            c.drawRightString(560, altura - 208, f'{self.pb: ,} kg'.replace(",","."))
-            
+
+            if self.pb is not None:
+                c.drawRightString(560, altura - 208, f'{self.pb: ,} kg'.replace(",","."))
+
             if self.tara is not None:
                 c.drawRightString(560, altura - 235, f'- {self.tara: ,} kg'.replace(",","."))
             else:
                 c.drawRightString(560, altura - 235, f'- {self.tara} kg'.replace("None","0"))
-            
-            c.drawRightString(560, altura - 263, f'{self.pl(): ,} kg'.replace(",","."))
-            c.drawString(380, altura - 250-13, f'{self.resíduo}')
-            c.drawString(240, altura - 208, f'{self.responsável}')
-            c.drawString(35, altura - 263, f'{self.adição}'.replace('None', ''))
+
+            if self.pl() is not None:
+                c.drawRightString(560, altura - 263, f'{self.pl(): ,} kg'.replace(",","."))
+
+            c.drawString(380, altura - 250-13, f'{self.resíduo}'.replace("None",""))
+            c.drawString(240, altura - 208, f'{self.responsável}'.replace("None",""))
+            c.drawString(35, altura - 263, f'{self.adição}'.replace("None", ""))
 
             c.line(
                 100, altura - 152,
@@ -259,12 +265,12 @@ class Pesagens(models.Model):
         buffer.seek(0)
 
         response = HttpResponse(buffer, content_type='application/pdf')
-        response['Content-Disposition'] = f'attachment; filename={nomeArquivoTitulo}.pdf'
+        response['Content-Disposition'] = f'inline; filename={nomeArquivoTitulo}.pdf'
         return response
     
     def botao_pdf(self):
         url = reverse('pdf_pesagem_admin', args=[self.id])
-        return format_html(f'<a class="button" href="{url}">📄</a>')
+        return format_html(f'<a class="button" href="{url}" target="_blank">📄</a>')
     botao_pdf.short_description = "Ticket"
 
     class Meta:
@@ -371,6 +377,6 @@ class Veculos(models.Model):
     class Meta:
         managed = False
         db_table = 'veículos'
-        ordering = ['dono', 'tipo', 'placa']
+        ordering = ['placa', 'dono', 'tipo']
         verbose_name = 'Veículo'
         verbose_name_plural = 'Veículos'
