@@ -155,11 +155,15 @@ class Pesagens(models.Model):
         c = canvas.Canvas(buffer, pagesize=A4)
         largura, altura = A4
 
+        c.setDash(1,2)
+        c.line(largura, altura/2, 0, altura/2)
+        c.setDash()
+
         for i in range(2):
-            altura = altura/(1+(i*0.5))
-            c.rect(20, altura - 275, 554, 255)
-            c.rect(25, altura - 270, 544, 85)
-            c.rect(25, altura - 180, 544, 30)
+            altura = altura/(1+(i*1))
+            c.rect(20, altura - 310, 555, 290) #retângulo externo que delimita todo conteúdo
+            c.rect(25, altura - 180, 545, 30) #retângulo interno delimita campos de data, ordem de serviço e cliente
+            c.rect(25, altura - 305, 545, 120) #retângulo interno que delimita campos como os de pesos e outros
 
             c.drawImage("imagem/kgr.png", 25, altura - 110, 150, 80)
 
@@ -180,74 +184,99 @@ class Pesagens(models.Model):
             c.drawString(30, altura - 160, 'Data')
             c.drawString(105, altura - 160, 'Ordem de Seviço')
             c.drawString(188, altura - 160, 'Cliente')
-            c.drawString(30, altura - 195, 'Motorista') 
-            c.drawString(30, altura - 222, 'Placa do Veículo')
-            c.drawString(30, altura - 250, 'Observação')
+            c.drawString(30, altura - 195, 'Motorista')
+            c.drawString(235, altura - 195, 'Assinatura do Motorista')
             c.drawString(515, altura - 195, 'Peso Bruto')
-            c.drawString(515, altura - 222, 'Tara')
-            c.drawString(515, altura - 250, 'Peso Líquido')
-            c.drawString(375, altura - 250, 'Resíduo / Material')
-            c.drawString(235, altura - 195, 'Responsável pela Pesagem')
-            c.drawString(235, altura - 222, 'Tipo do Veículo')
+            c.drawString(30, altura - 225, 'Placa do Veículo')
+            c.drawString(235, altura - 225, 'Tipo do Veículo')
+            c.drawString(515, altura - 225, 'Tara')
+            c.drawString(30, altura - 255, 'Responsável pela Pesagem')
+            c.drawString(235, altura - 255, 'Assinatura do Responsável')
+            #c.drawString(515, altura - 255, 'Desconto')
+            c.drawString(30, altura - 285, 'Observação' )
+            c.drawString(375, altura - 285, 'Resíduo / Material')
+            c.drawString(515, altura - 285, 'Peso Líquido')
+
+
+
             c.setFont("Helvetica", 10)
             c.drawString(35, altura - 173, f'{self.data.strftime('%d/%m/%Y')}')
             c.drawString(110, altura - 173, f'#{self.os}'.replace("None",""))
             c.drawString(193, altura - 173, f'{self.cliente}')
 
             if self.motorista is not None:
-                c.drawString(35, altura - 208, f'{self.motorista.nome}')
-
-            if self.placa is not None:
-                c.drawString(35, altura - 235, f'{self.placa.placa_formatada()}')
-                c.drawString(240, altura - 235, f'{self.placa.tipo}')
+                c.drawString(35, altura - 210, f'{self.motorista.nome}')
 
             if self.pb is not None:
-                c.drawRightString(560, altura - 208, f'{self.pb: ,} kg'.replace(",","."))
+                c.drawRightString(560, altura - 210, f'{self.pb: ,} kg'.replace(",","."))
+
+            if self.placa is not None:
+                c.drawString(35, altura - 240, f'{self.placa.placa_formatada()}')
+                c.drawString(240, altura - 240, f'{self.placa.tipo}')
 
             if self.tara is not None:
-                c.drawRightString(560, altura - 235, f'- {self.tara: ,} kg'.replace(",","."))
+                c.drawRightString(560, altura - 240, f'- {self.tara: ,} kg'.replace(",","."))
             else:
-                c.drawRightString(560, altura - 235, f'- {self.tara} kg'.replace("None","0"))
+                c.drawRightString(560, altura - 240, f'- {self.tara} kg'.replace("None","0"))
+
+            c.drawString(35, altura - 270, f'{self.responsável}'.replace("None",""))
+
+            #adcionar desconto na tabela de pesagens do banco de dados
+            #if self.desconto is not None:
+            #    c.drawString(560, altura - 270, f'{self.responsável}'.replace("None",""))
+
+            c.drawString(35, altura - 300, f'{self.adição}'.replace("None", ""))
+
+            c.drawString(380, altura - 300, f'{self.resíduo}'.replace("None",""))
 
             if self.pl() is not None:
-                c.drawRightString(560, altura - 263, f'{self.pl(): ,} kg'.replace(",","."))
+                c.drawRightString(560, altura - 300, f'{self.pl(): ,} kg'.replace(",","."))
 
-            c.drawString(380, altura - 250-13, f'{self.resíduo}'.replace("None",""))
-            c.drawString(240, altura - 208, f'{self.responsável}'.replace("None",""))
-            c.drawString(35, altura - 263, f'{self.adição}'.replace("None", ""))
 
-            c.line(
+            c.line( #linha entre campos de data e orden de serviço
                 100, altura - 152,
                 100, altura - 178
             )
-            c.line(
+            c.line( #linha entre campos de ordem de serviço e cliente
                 180, altura - 152,
                 180, altura - 178
             )
 
-            c.line(
-                27, altura - 212,
-                180+30, altura - 212
+            c.line( #linha abaixo do campo de motorista
+                27, altura - 215,
+                210, altura - 215
             )
-            c.line(
-                200+30, altura - 212,
-                320+30, altura - 212
+            c.line( #linha abixo do campo de assinatura
+                230, altura - 215,
+                350, altura - 215
             )
-            c.line(
-                500, altura - 212,
-                567, altura - 212
+            c.line( #linha abaixo do campo de peso bruto
+                500, altura - 215,
+                567, altura - 215
             )
-            c.line(
-                27, altura - 241,
-                180+30, altura - 241
+            c.line( #linha abaixo do campo de placa do veículo
+                27, altura - 245,
+                210, altura - 245
             )
-            c.line(
-                200+30, altura - 241,
-                320+30, altura - 241
+            c.line( #linha abaixo do campo de tipo do veículo
+                230, altura - 245,
+                350, altura - 245
             )
-            c.line(
-                365 , altura - 241,
-                567, altura - 241
+            c.line( #linha abaixo do campo de tara
+                500 , altura - 245,
+                567, altura - 245
+            )
+            c.line( #linha abaixo do campo de observação
+                27, altura - 275,
+                210, altura - 275
+            )
+            c.line( #linha abaixo do campo de assinatura do balanceiro
+                230, altura - 275,
+                350, altura - 275
+            )
+            c.line( #linha abaixo do campo de desconto
+                365 , altura - 275,
+                567, altura - 275
             )
 
         def formato_cliente_arquivo():
