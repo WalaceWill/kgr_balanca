@@ -59,7 +59,7 @@ class MovimentacaoAdmin(admin.ModelAdmin):
 admin.site.register(Movimentaes, MovimentacaoAdmin)
 
 class PesagensAdmin(admin.ModelAdmin):
-    list_display = ('id', 'botao_pdf', 'data_', 'cliente', 'motorista', 'placa', 'resíduo', 'pb', 'tara', 'pl', 'entrada', 'adição', 'os')
+    list_display = ('id', 'botao_pdf', 'data_', 'cliente', 'motorista', 'placa', 'resíduo', 'pb', 'tara', 'desconto', 'pl', 'entrada', 'adição', 'os')
     list_filter = [('data', DateRangeFilter), 'entrada']
     search_fields = ['data', 'cliente__nome_fantasia', 'resíduo__nome', 'motorista__nome', 'adição', 'placa__placa']
     fields = [('data', 'cliente'), ('motorista', 'placa'), ('resíduo'), ('pb', 'tara', 'desconto'), ('responsável', 'os', 'mtr'), ('entrada', 'adição')]
