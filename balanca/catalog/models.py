@@ -134,6 +134,7 @@ class Pesagens(models.Model):
     os = models.SmallIntegerField(blank=True, null=True)
     entrada = models.BooleanField()
     adição = models.CharField(max_length=63, blank=True, null=True)
+    desconto = models.IntegerField(blank=True, null=True)
     
     def get_absolute_url(self):
         return reverse('pesagem-detalhe', args=[str(self.id)])
@@ -141,6 +142,8 @@ class Pesagens(models.Model):
     def pl(self):
         if self.tara and self.pb:
             pl = self.pb - self.tara
+            if self.desconto:
+                pl = pl - self.desconto
             return pl
         return self.pb
     
