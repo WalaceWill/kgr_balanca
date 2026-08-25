@@ -62,7 +62,11 @@ class PesagensAdmin(admin.ModelAdmin):
     list_display = ('id', 'botao_pdf', 'data_', 'cliente', 'motorista', 'placa', 'resíduo', 'pb', 'tara', 'desconto', 'pl', 'entrada', 'adição', 'os')
     list_filter = [('data', DateRangeFilter), 'entrada']
     search_fields = ['data', 'cliente__nome_fantasia', 'resíduo__nome', 'motorista__nome', 'adição', 'placa__placa']
-    fields = [('data', 'cliente'), ('motorista', 'placa'), ('resíduo'), ('pb', 'tara', 'desconto'), ('responsável', 'os', 'mtr'), ('entrada', 'adição')]
+    fields = [('data', 'cliente'), ('motorista', 'placa'), ('resíduo'), ('pb', 'tara', 'desconto', 'pl'), ('responsável', 'os', 'mtr'), ('entrada', 'adição')]
+    readonly_fields =('pl',)
+
+    class Media:
+        js = ('js/calculo_pl.js',)
 admin.site.register(Pesagens, PesagensAdmin)
 
 class ResiduoAdmin(admin.ModelAdmin):
