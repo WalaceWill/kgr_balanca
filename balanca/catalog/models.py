@@ -192,7 +192,7 @@ class Pesagens(models.Model):
             c.drawString(515, altura - 225, 'Tara')
             c.drawString(30, altura - 255, 'Responsável pela Pesagem')
             c.drawString(235, altura - 255, 'Assinatura do Responsável')
-            #c.drawString(515, altura - 255, 'Desconto')
+            c.drawString(515, altura - 255, 'Desconto')
             c.drawString(30, altura - 285, 'Observação' )
             c.drawString(375, altura - 285, 'Resíduo / Material')
             c.drawString(515, altura - 285, 'Peso Líquido')
@@ -221,9 +221,8 @@ class Pesagens(models.Model):
 
             c.drawString(35, altura - 270, f'{self.responsável}'.replace("None",""))
 
-            #adcionar desconto na tabela de pesagens do banco de dados
-            #if self.desconto is not None:
-            #    c.drawString(560, altura - 270, f'{self.responsável}'.replace("None",""))
+            if self.desconto is not None:
+                c.drawString(560, altura - 270, f'{self.responsável}'.replace("None",""))
 
             c.drawString(35, altura - 300, f'{self.adição}'.replace("None", ""))
 
