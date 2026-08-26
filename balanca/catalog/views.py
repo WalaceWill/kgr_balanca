@@ -1,8 +1,8 @@
-from django.shortcuts import render
 from catalog.models import Pesagens
 from django.shortcuts import redirect
 
 from django.shortcuts import get_object_or_404
+from catalog.utils.pdf import gerar_pdf
 
 # Create your views here.
 
@@ -11,4 +11,4 @@ def index(request):
 
 def pdf_pesagem_admin(request, id):
     pesagem = get_object_or_404(Pesagens, id=id)
-    return pesagem.gerar_pdf()
+    return gerar_pdf(pesagem)

@@ -2,13 +2,9 @@ from django.contrib import admin
 from rangefilter.filters import DateRangeFilter
 
 # Register your models here.
-from django.urls import reverse 
 from django import forms
 from django.db.models import Q
 from .models import (Cargas, ClassesResduos, Empresas, Motoristas, Movimentaes, Pesagens, Resduos, Taras, TiposEquipamentos, Veculos, TiposVeculos)
-
-#gerador pdf
-from django.utils.html import format_html
 
 #class CargaAdmin(admin.ModelAdmin):
 #    list_display = ('id', 'movimentação', 'resíduo', 'equipamento', 'quantidade', 'unidade')
